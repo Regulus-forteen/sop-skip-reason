@@ -1,0 +1,163 @@
+# SOP 跳过原因映射规则
+# 字段：rule_id / pattern（正则，对 skip_reason_text 做 search）/ code / priority
+# 优先级规则：同一文本命中多条时取 priority 最大者；priority 相同取 rule_id 字典序最小者（保证确定性）
+version: 1
+
+codes:
+  - code: not_applicable
+    label: 本次不适用
+    category: condition
+    sort_order: 10
+  - code: member_declined
+    label: 会员婉拒
+    category: condition
+    sort_order: 20
+  - code: prerequisite_missing
+    label: 前置条件缺失
+    category: condition
+    sort_order: 30
+  - code: staff_shortage
+    label: 人手不足
+    category: resource
+    sort_order: 40
+  - code: venue_unavailable
+    label: 场地不可用
+    category: resource
+    sort_order: 50
+  - code: budget_not_approved
+    label: 预算未批
+    category: resource
+    sort_order: 60
+  - code: duplicate_step
+    label: 与其他步骤重复
+    category: process
+    sort_order: 70
+  - code: step_unclear
+    label: 步骤说明不清
+    category: process
+    sort_order: 80
+  - code: system_blocked
+    label: 系统故障
+    category: process
+    sort_order: 90
+  - code: customer_request
+    label: 应会员要求
+    category: other
+    sort_order: 100
+  - code: time_conflict
+    label: 时间冲突
+    category: other
+    sort_order: 110
+  - code: other_with_text
+    label: 其他需填写说明
+    category: other
+    sort_order: 120
+
+rules:
+  # ---- condition ----
+  - rule_id: R-NA-001
+    pattern: '本次不适用|不适用本次|本阶段不涉及|不涉及本单'
+    code: not_applicable
+    priority: 40
+  - rule_id: R-NA-002
+    pattern: '条件不满足|不符合条件|不满足条件'
+    code: not_applicable
+    priority: 42
+
+  - rule_id: R-MD-001
+    pattern: '会员婉拒|客户婉拒|婉拒了|会员明确拒绝|会员不同意'
+    code: member_declined
+    priority: 90
+  - rule_id: R-MD-002
+    pattern: '会员不愿|客户不愿|不配合|不愿意参加'
+    code: member_declined
+    priority: 88
+
+  - rule_id: R-PM-001
+    pattern: '前置条件缺失|前置条件未满足|前置缺失'
+    code: prerequisite_missing
+    priority: 72
+  - rule_id: R-PM-002
+    pattern: '资料未齐|资料不全|材料未提供|未提供资料|资质未交'
+    code: prerequisite_missing
+    priority: 70
+
+  # ---- resource ----
+  - rule_id: R-SS-001
+    pattern: '人手不足|人员不足|人力不足'
+    code: staff_shortage
+    priority: 75
+  - rule_id: R-SS-002
+    pattern: '没人跟进|无人负责|排不出人'
+    code: staff_shortage
+    priority: 73
+
+  - rule_id: R-VU-001
+    pattern: '场地不可用|场地被占|场地冲突|会议室被占|场地未交付'
+    code: venue_unavailable
+    priority: 80
+  - rule_id: R-VU-002
+    pattern: '场地临时|场地变更|场地维修'
+    code: venue_unavailable
+    priority: 78
+
+  - rule_id: R-BN-001
+    pattern: '预算未批|预算没批|预算未通过|预算未获批'
+    code: budget_not_approved
+    priority: 95
+  - rule_id: R-BN-002
+    pattern: '超预算|预算不足|费用未批'
+    code: budget_not_approved
+    priority: 93
+
+  # ---- process ----
+  - rule_id: R-DS-001
+    pattern: '与其他步骤重复|重复步骤|和上一步重复|内容重复'
+    code: duplicate_step
+    priority: 55
+  - rule_id: R-DS-002
+    pattern: '已包含在其他步骤|已被前序覆盖'
+    code: duplicate_step
+    priority: 54
+
+  - rule_id: R-SU-001
+    pattern: '步骤说明不清|说明不清|描述不清|定义模糊|口径不明确'
+    code: step_unclear
+    priority: 60
+  - rule_id: R-SU-002
+    pattern: '不知道怎么做|看不懂步骤|缺少操作说明'
+    code: step_unclear
+    priority: 58
+
+  - rule_id: R-SB-001
+    pattern: '系统故障|系统异常|系统报错|接口超时|页面打不开'
+    code: system_blocked
+    priority: 85
+  - rule_id: R-SB-002
+    pattern: '登录不上|数据丢失|功能不可用|系统卡住'
+    code: system_blocked
+    priority: 83
+
+  # ---- other ----
+  - rule_id: R-CR-001
+    pattern: '应会员要求|会员要求|按客户要求|客户要求改为|会员指定'
+    code: customer_request
+    priority: 50
+  - rule_id: R-CR-002
+    pattern: '会员临时|客户临时'
+    code: customer_request
+    priority: 48
+
+  - rule_id: R-TC-001
+    pattern: '时间冲突|时间对不上|档期冲突|时间重叠|同日冲突'
+    code: time_conflict
+    priority: 70
+  - rule_id: R-TC-002
+    pattern: '排期撞了|安排不开|时间来不及'
+    code: time_conflict
+    priority: 68
+
+  - rule_id: R-OT-001
+    pattern: '其他原因|其他情况|见备注|另行说明'
+    code: other_with_text
+    priority: 20

@@ -1,0 +1,111 @@
+{
+  "rule_policy_version": "sop-skip-normalize-v1",
+  "rules_file": "D:\\项目工程\\R-claw\\workspace\\deliveries\\ch3066\\rules\\skip_reason_rules.yaml",
+  "rule_count": 23,
+  "total": 300,
+  "hit": 253,
+  "fallback": 47,
+  "hit_rate": 0.8433,
+  "by_code": {
+    "other_with_text": 47,
+    "member_declined": 24,
+    "venue_unavailable": 24,
+    "budget_not_approved": 23,
+    "duplicate_step": 23,
+    "not_applicable": 23,
+    "prerequisite_missing": 23,
+    "staff_shortage": 23,
+    "step_unclear": 23,
+    "time_conflict": 23,
+    "customer_request": 22,
+    "system_blocked": 22
+  },
+  "by_category": {
+    "condition": 70,
+    "other": 92,
+    "process": 68,
+    "resource": 70
+  },
+  "missed_samples": [
+    {
+      "step_run_id": "SR-0006",
+      "raw_text": "人手不够，实在忙不过来"
+    },
+    {
+      "step_run_id": "SR-0012",
+      "raw_text": "流程节点均有留痕"
+    },
+    {
+      "step_run_id": "SR-0016",
+      "raw_text": "现场签到用时 15 分钟"
+    },
+    {
+      "step_run_id": "SR-0017",
+      "raw_text": "本期纪要已上传共享盘"
+    },
+    {
+      "step_run_id": "SR-0024",
+      "raw_text": "会员那边拒绝了这次安排"
+    },
+    {
+      "step_run_id": "SR-0031",
+      "raw_text": "已完成满意度问卷回收 20 份"
+    },
+    {
+      "step_run_id": "SR-0037",
+      "raw_text": "场地另有他用，先跳过"
+    },
+    {
+      "step_run_id": "SR-0041",
+      "raw_text": "经费还没落实，暂时做不了"
+    },
+    {
+      "step_run_id": "SR-0043",
+      "raw_text": "物料清点无误，归还仓库"
+    },
+    {
+      "step_run_id": "SR-0045",
+      "raw_text": "条件还差一点，先不启动"
+    },
+    {
+      "step_run_id": "SR-0052",
+      "raw_text": "钱没批下来"
+    },
+    {
+      "step_run_id": "SR-0059",
+      "raw_text": "本周共处理工单 37 条"
+    },
+    {
+      "step_run_id": "SR-0064",
+      "raw_text": "和前面那一步重叠了"
+    },
+    {
+      "step_run_id": "SR-0073",
+      "raw_text": "已按流程完成签到，会员到场 12 人"
+    },
+    {
+      "step_run_id": "SR-0074",
+      "raw_text": "本次记录已归档，附现场照片 3 张"
+    },
+    {
+      "step_run_id": "SR-0079",
+      "raw_text": "签到表已扫描存档"
+    },
+    {
+      "step_run_id": "SR-0088",
+      "raw_text": "会员企业联系人信息已更新"
+    },
+    {
+      "step_run_id": "SR-0089",
+      "raw_text": "资料已按分类归档"
+    },
+    {
+      "step_run_id": "SR-0116",
+      "raw_text": "现场拍照留存，已上传附件"
+    },
+    {
+      "step_run_id": "SR-0120",
+      "raw_text": "会员说等下个月再说"
+    }
+  ]
+}
